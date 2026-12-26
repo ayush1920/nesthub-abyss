@@ -1,0 +1,41 @@
+<div class="abyss-stack">
+  <section class="panel" aria-labelledby="abyss-heading">
+    <div class="panel-header">
+      <div class="panel-title-group">
+        <h1 id="abyss-heading" class="panel-title">Abyss Extractor</h1>
+        <span class="badge badge--ok">AES-256-CTR</span>
+      </div>
+      <span class="micro-label">480p / 720p / 1080p · max 16x</span>
+    </div>
+
+    <div class="abyss-form">
+      <div class="abyss-row">
+        <input id="abyss-url" class="input input--mono" type="text" autocomplete="off" spellcheck="false" placeholder="https://abyssplayer.com/?v=..., https://short.ink/..., or video slug" />
+        <div id="abyss-conn-mount" class="abyss-conn-mount"></div>
+        <button id="abyss-inspect-btn" type="button" class="btn btn--secondary">Inspect</button>
+      </div>
+      <div id="abyss-status" class="abyss-meta" role="status" aria-live="polite"></div>
+
+      <div id="abyss-result" class="abyss-result" hidden>
+        <div id="abyss-title" class="abyss-title"></div>
+        <div id="abyss-qualities" class="abyss-qualities" role="radiogroup" aria-label="Available Abyss qualities"></div>
+        <div class="abyss-row">
+          <input id="abyss-filename" class="input input--mono" type="text" autocomplete="off" spellcheck="false" placeholder="Output filename (.mp4)" />
+          <button id="abyss-dl-btn" type="button" class="btn btn--primary">Queue Download</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="abyss-cli-heading">
+    <div class="panel-header">
+      <div class="panel-title-group">
+        <h2 id="abyss-cli-heading" class="panel-title">CLI Companion</h2>
+        <span class="badge">yt-dlp plugin</span>
+      </div>
+      <button id="abyss-copy-cmd" type="button" class="btn btn--ghost btn--sm">Copy</button>
+    </div>
+    <p class="abyss-desc">Use the standalone <code>yt_dlp_plugins/extractor/abyss.py</code> plugin for terminal downloads.</p>
+    <code id="abyss-ytdlp-cmd" class="abyss-code">yt-dlp -f "best" "https://abyssplayer.com/?v=VIDEO_SLUG"</code>
+  </section>
+</div>

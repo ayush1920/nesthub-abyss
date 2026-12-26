@@ -1,0 +1,42 @@
+[package]
+name = "nesthub-abyss"
+version = "0.1.0"
+edition = "2021"
+description = "Abyss / AbyssPlayer v5 extension for NestHub with a standalone yt-dlp extractor plugin"
+publish = false
+
+[dependencies]
+nesthub = { path = "../.." }
+aes = "0.8"
+axum = "0.8"
+base64 = "0.22"
+chrono = { version = "0.4", features = ["serde"] }
+ctr = "0.9"
+futures = "0.3"
+hex = "0.4"
+md-5 = "0.10"
+reqwest = { version = "0.13", default-features = false, features = ["json", "rustls", "stream"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tokio = { version = "1", features = ["full"] }
+url = "2.5"
+
+[profile.dev]
+debug = "line-tables-only"
+incremental = true
+
+[profile.dev.package."*"]
+opt-level = 2
+debug = false
+
+[profile.release]
+opt-level = 2
+lto = "thin"
+codegen-units = 4
+panic = "abort"
+strip = true
+
+[profile.release-small]
+inherits = "release"
+opt-level = "z"
+codegen-units = 1
